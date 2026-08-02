@@ -1,0 +1,1891 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ПИР | Каталог</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Manrope", "Segoe UI", Arial, sans-serif;
+        background: #f8f8f8;
+        padding: 0;
+        color: #1a1a1a;
+        min-height: 100vh;
+      }
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      .header {
+        background: #ffffff;
+        padding: 18px 0;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .header-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+      }
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #ff7a00;
+        font-weight: 700;
+        font-size: 16px;
+        text-decoration: none;
+        padding: 8px 16px;
+        border-radius: 10px;
+        background: #fff5ed;
+        transition: 0.3s;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .back-btn:hover {
+        background: #ffede0;
+        transform: translateX(-3px);
+      }
+      .logo-text {
+        font-size: 28px;
+        font-weight: 800;
+        color: #1a1a1a;
+        text-decoration: none;
+      }
+      .logo-text span {
+        color: #ff7a00;
+      }
+      .logo-placeholder {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 79px;
+        height: 79px;
+        border-radius: 12px;
+        color: #fff;
+        font-weight: 800;
+        font-size: 20px;
+        text-decoration: none;
+      }
+      .cart-btn {
+        background: #ff7a00;
+        color: #fff;
+        padding: 12px 28px;
+        border-radius: 14px;
+        font-weight: 700;
+        font-size: 16px;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: inherit;
+      }
+      .cart-btn:hover {
+        background: #e66e00;
+        transform: scale(1.02);
+      }
+      .cart-count {
+        background: #fff;
+        color: #ff7a00;
+        border-radius: 50%;
+        padding: 1px 10px;
+        font-size: 14px;
+        font-weight: 800;
+        min-width: 28px;
+        text-align: center;
+      }
+      .page-title {
+        padding: 30px 0 10px;
+      }
+      .page-title h1 {
+        font-size: 36px;
+        font-weight: 800;
+      }
+      .page-title p {
+        color: #777;
+        font-size: 17px;
+        margin-top: 4px;
+      }
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        padding: 20px 0 60px;
+      }
+      .product-card {
+        background: #fff;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.06);
+        transition: 0.3s;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid #f0f0f0;
+        cursor: pointer;
+      }
+      .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+        border-color: #ff7a00;
+      }
+      .product-img {
+        width: 100%;
+        height: 190px;
+        object-fit: cover;
+        background: #f0f0f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        color: #999;
+        font-weight: 500;
+      }
+      .product-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .product-img .placeholder-text {
+        background: rgba(255, 255, 255, 0.85);
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-size: 13px;
+        color: #666;
+      }
+      .product-info {
+        padding: 18px 20px 20px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .product-name {
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.3;
+        min-height: 42px;
+        color: #1a1a1a;
+      }
+      .product-weight {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 14px;
+        font-weight: 500;
+      }
+      .product-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: auto;
+        padding-top: 14px;
+        border-top: 1px solid #f0f0f0;
+      }
+      .price {
+        font-size: 24px;
+        font-weight: 800;
+        color: #ff7a00;
+      }
+      .add-btn {
+        background: #ff7a00;
+        color: #fff;
+        padding: 10px 22px;
+        border-radius: 12px;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+        font-size: 14px;
+        font-family: inherit;
+        white-space: nowrap;
+      }
+      .add-btn:hover {
+        background: #e66e00;
+        transform: scale(1.04);
+      }
+      .add-btn.added {
+        background: #27ae60;
+      }
+      .empty-message {
+        text-align: center;
+        padding: 80px 0;
+        color: #999;
+        font-size: 20px;
+      }
+
+      /* ============================================
+       ДЕТАЛЬНАЯ КАРТОЧКА ТОВАРА (МОДАЛКА)
+       ============================================ */
+      .product-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 2000;
+        justify-content: center;
+        align-items: center;
+        backdrop-filter: blur(8px);
+      }
+      .product-modal.open {
+        display: flex;
+      }
+
+      @keyframes modalFadeIn {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .product-modal-content {
+        background: #fff;
+        max-width: 700px;
+        width: 95%;
+        max-height: 90vh;
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+        position: relative;
+        animation: modalSlideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      @keyframes modalSlideUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px) scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .product-modal-close {
+        position: absolute;
+        top: 16px;
+        right: 24px;
+        font-size: 32px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: #aaa;
+        z-index: 10;
+        transition: 0.3s;
+        font-family: inherit;
+      }
+      .product-modal-close:hover {
+        color: #333;
+        transform: rotate(90deg);
+      }
+
+      .product-modal-body {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+      }
+
+      .product-modal-image {
+        background: #f8f8f8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        min-height: 320px;
+        overflow: hidden;
+      }
+      .product-modal-image img {
+        width: 100%;
+        height: 100%;
+        min-height: 320px;
+        object-fit: cover;
+      }
+
+      .product-modal-info {
+        padding: 40px 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .product-modal-info h2 {
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 8px;
+        color: #1a1a1a;
+      }
+      .modal-product-weight {
+        font-size: 16px;
+        color: #888;
+        margin-bottom: 8px;
+      }
+      .modal-product-price {
+        font-size: 32px;
+        font-weight: 800;
+        color: #ff7a00;
+        margin-bottom: 16px;
+      }
+      .modal-product-description p {
+        color: #666;
+        line-height: 1.7;
+        font-size: 15px;
+        margin-bottom: 20px;
+      }
+
+      .modal-quantity {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+      .modal-quantity label {
+        font-weight: 600;
+        font-size: 16px;
+        color: #333;
+      }
+      .modal-quantity-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #f5f5f5;
+        border-radius: 12px;
+        padding: 4px;
+      }
+      .modal-qty-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        border: none;
+        background: transparent;
+        font-size: 20px;
+        font-weight: 700;
+        cursor: pointer;
+        color: #555;
+        transition: 0.2s;
+        font-family: inherit;
+      }
+      .modal-qty-btn:hover {
+        background: #e8e8e8;
+      }
+      .modal-qty {
+        min-width: 36px;
+        text-align: center;
+        font-weight: 700;
+        font-size: 18px;
+      }
+
+      .modal-add-btn {
+        background: #ff7a00;
+        color: #fff;
+        padding: 14px;
+        border: none;
+        border-radius: 14px;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+        font-family: inherit;
+      }
+      .modal-add-btn:hover {
+        background: #e66e00;
+        transform: scale(1.02);
+      }
+      .modal-add-btn.added {
+        background: #27ae60;
+      }
+
+      /* КОРЗИНА МОДАЛКА */
+      .cart-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+        justify-content: center;
+        align-items: center;
+        backdrop-filter: blur(4px);
+      }
+      .cart-modal.open {
+        display: flex;
+      }
+      .cart-content {
+        background: #fff;
+        max-width: 620px;
+        width: 95%;
+        max-height: 88vh;
+        border-radius: 28px;
+        padding: 36px 40px;
+        overflow-y: auto;
+        position: relative;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2);
+      }
+      .cart-close {
+        position: absolute;
+        top: 16px;
+        right: 24px;
+        font-size: 30px;
+        cursor: pointer;
+        color: #aaa;
+        background: none;
+        border: none;
+        font-family: inherit;
+        transition: 0.3s;
+      }
+      .cart-close:hover {
+        color: #333;
+        transform: rotate(90deg);
+      }
+      .cart-content h2 {
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 20px;
+      }
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 14px 0;
+        border-bottom: 1px solid #eee;
+        align-items: center;
+        gap: 12px;
+      }
+      .cart-item-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .cart-item-name {
+        font-weight: 700;
+        font-size: 15px;
+      }
+      .cart-item-weight {
+        font-size: 13px;
+        color: #999;
+      }
+      .cart-item-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-shrink: 0;
+      }
+      .cart-item-price {
+        font-weight: 700;
+        color: #ff7a00;
+        font-size: 16px;
+        min-width: 70px;
+        text-align: right;
+      }
+      .quantity-controls {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: #f5f5f5;
+        border-radius: 10px;
+        padding: 2px;
+      }
+      .quantity-controls button {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        border: none;
+        background: transparent;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        color: #555;
+        transition: 0.2s;
+        font-family: inherit;
+      }
+      .quantity-controls button:hover {
+        background: #e8e8e8;
+      }
+      .quantity-controls .qty {
+        min-width: 28px;
+        text-align: center;
+        font-weight: 700;
+        font-size: 16px;
+      }
+      .remove-btn {
+        color: #e74c3c;
+        font-weight: 700;
+        font-size: 18px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 6px;
+        transition: 0.2s;
+        font-family: inherit;
+      }
+      .remove-btn:hover {
+        background: #fee;
+      }
+      .cart-total {
+        font-size: 26px;
+        font-weight: 800;
+        text-align: right;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 2px solid #eee;
+        color: #1a1a1a;
+      }
+      .cart-actions {
+        margin-top: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .cart-actions input {
+        padding: 14px 18px;
+        border: 2px solid #e8e8e8;
+        border-radius: 14px;
+        font-size: 16px;
+        font-family: inherit;
+        transition: 0.3s;
+      }
+      .cart-actions input:focus {
+        border-color: #ff7a00;
+        outline: none;
+      }
+      .send-order-btn {
+        background: #ff7a00;
+        color: #fff;
+        padding: 16px;
+        border-radius: 14px;
+        font-weight: 700;
+        font-size: 18px;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+        font-family: inherit;
+      }
+      .send-order-btn:hover {
+        background: #e66e00;
+        transform: scale(1.01);
+      }
+      .send-order-btn.loading {
+        opacity: 0.7;
+        pointer-events: none;
+      }
+      .cart-empty {
+        text-align: center;
+        color: #aaa;
+        padding: 40px 0;
+        font-size: 18px;
+      }
+      #formStatus {
+        text-align: center;
+        font-size: 14px;
+        display: none;
+        padding: 8px 0;
+      }
+
+      /* АДАПТИВ */
+      @media (max-width: 1200px) {
+        .products-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (max-width: 900px) {
+        .products-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 768px) {
+        .product-modal-body {
+          grid-template-columns: 1fr;
+        }
+        .product-modal-image {
+          min-height: 200px;
+          padding: 20px;
+        }
+        .product-modal-image img {
+          max-height: 200px;
+        }
+        .product-modal-info {
+          padding: 24px 20px;
+        }
+        .product-modal-info h2 {
+          font-size: 22px;
+        }
+        .modal-product-price {
+          font-size: 26px;
+        }
+        .modal-quantity {
+          flex-wrap: wrap;
+        }
+      }
+      @media (max-width: 768px) {
+        .product-modal-image {
+          min-height: 220px;
+          padding: 0;
+        }
+        .product-modal-image img {
+          min-height: 220px;
+          object-fit: cover;
+        }
+      }
+      @media (max-width: 600px) {
+        .products-grid {
+          grid-template-columns: 1fr;
+        }
+        .header-inner {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 12px;
+        }
+        .header-left {
+          justify-content: space-between;
+        }
+        .cart-btn {
+          justify-content: center;
+          width: 100%;
+        }
+        .page-title h1 {
+          font-size: 28px;
+        }
+        .cart-content {
+          padding: 24px 20px;
+        }
+        .cart-item {
+          flex-wrap: wrap;
+        }
+        .cart-item-right {
+          width: 100%;
+          justify-content: flex-end;
+        }
+        .logo-text {
+          font-size: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header-inner">
+        <div class="header-left">
+          <a href="index.html#catalog" class="back-btn">Назад</a>
+          <img
+            src="images/logo.png"
+            href="index.html"
+            class="logo-placeholder"
+            alt=""
+          />
+          <a href="index.html" class="logo-text"><span>ПИР</span> | Каталог</a>
+        </div>
+        <button class="cart-btn" id="openCartBtn">
+          Корзина <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="page-title">
+        <h1 id="categoryTitle">Товары категории</h1>
+        <p id="categoryDesc">Выберите товары и добавьте в корзину</p>
+      </div>
+      <div id="productsGrid" class="products-grid"></div>
+    </div>
+
+    <!-- КОРЗИНА МОДАЛКА -->
+    <div class="cart-modal" id="cartModal">
+      <div class="cart-content">
+        <button class="cart-close" id="closeCartBtn">&times;</button>
+        <h2>Ваша корзина</h2>
+        <div id="cartItems"></div>
+        <div class="cart-total" id="cartTotal">Итого: 0 ₽</div>
+        <div class="cart-actions">
+          <input type="text" id="userName" placeholder="Ваше имя" required />
+          <input type="tel" id="userPhone" placeholder="Ваш телефон" required />
+          <button class="send-order-btn" id="sendOrderBtn">
+            Отправить заявку
+          </button>
+          <div id="formStatus"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ДЕТАЛЬНАЯ КАРТОЧКА ТОВАРА (МОДАЛКА) -->
+    <div class="product-modal" id="productModal">
+      <div class="product-modal-content">
+        <button class="product-modal-close" id="closeProductModal">
+          &times;
+        </button>
+        <div class="product-modal-body">
+          <div class="product-modal-image">
+            <img id="modalProductImg" src="" alt="" />
+          </div>
+          <div class="product-modal-info">
+            <h2 id="modalProductName">Название товара</h2>
+            <div class="modal-product-weight" id="modalProductWeight">
+              Вес: 1 кг
+            </div>
+            <div class="modal-product-price" id="modalProductPrice">0 ₽</div>
+            <div class="modal-quantity">
+              <label>Количество:</label>
+              <div class="modal-quantity-controls">
+                <button class="modal-qty-btn" id="modalQtyDec">−</button>
+                <span class="modal-qty" id="modalQty">1</span>
+                <button class="modal-qty-btn" id="modalQtyInc">+</button>
+              </div>
+            </div>
+            <button class="modal-add-btn" id="modalAddToCart">В корзину</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ============================================
+      // EMAILJS - ОТПРАВКА НА ПОЧТУ
+      // ============================================
+      const EMAILJS_SERVICE_ID = "service_eiuh11i";
+      const EMAILJS_TEMPLATE_ID = "template_qfq5jlq";
+      const EMAILJS_PUBLIC_KEY = "J3ALuu-xFTL35WXF7";
+
+      // ============================================
+      // КОРЗИНА
+      // ============================================
+      const CART_STORAGE_KEY = "pir_cart";
+
+      function loadCart() {
+        try {
+          const data = localStorage.getItem(CART_STORAGE_KEY);
+          return data ? JSON.parse(data) : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveCart(cart) {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+      }
+
+      let cart = loadCart();
+
+      const cartItems = document.getElementById("cartItems");
+      const cartTotal = document.getElementById("cartTotal");
+      const cartCount = document.getElementById("cartCount");
+      const cartModal = document.getElementById("cartModal");
+      const openCartBtn = document.getElementById("openCartBtn");
+      const closeCartBtn = document.getElementById("closeCartBtn");
+      const sendOrderBtn = document.getElementById("sendOrderBtn");
+      const userName = document.getElementById("userName");
+      const userPhone = document.getElementById("userPhone");
+      const formStatus = document.getElementById("formStatus");
+
+      function addToCart(id, name, weight, price, quantity) {
+        const qty = quantity || 1;
+        const existing = cart.find((item) => item.id === id);
+        if (existing) {
+          existing.quantity += qty;
+        } else {
+          cart.push({ id, name, weight, price, quantity: qty });
+        }
+        saveCart(cart);
+        updateCartUI();
+
+        const btns = document.querySelectorAll(`.add-btn[data-id="${id}"]`);
+        btns.forEach((btn) => {
+          btn.textContent = "Добавлено";
+          btn.classList.add("added");
+          setTimeout(() => {
+            btn.textContent = "В корзину";
+            btn.classList.remove("added");
+          }, 1500);
+        });
+      }
+
+      function removeFromCart(id) {
+        cart = cart.filter((item) => item.id !== id);
+        saveCart(cart);
+        updateCartUI();
+      }
+
+      function updateQuantity(id, delta) {
+        const item = cart.find((i) => i.id === id);
+        if (!item) return;
+        item.quantity += delta;
+        if (item.quantity <= 0) {
+          removeFromCart(id);
+        } else {
+          saveCart(cart);
+          updateCartUI();
+        }
+      }
+
+      function getTotal() {
+        return cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      }
+
+      function getTotalItems() {
+        return cart.reduce((sum, item) => sum + item.quantity, 0);
+      }
+
+      function updateCartUI() {
+        cartCount.textContent = getTotalItems();
+        renderCartItems();
+        cartTotal.textContent = `Итого: ${getTotal()} ₽`;
+      }
+
+      function renderCartItems() {
+        cartItems.innerHTML = "";
+        if (cart.length === 0) {
+          cartItems.innerHTML = '<div class="cart-empty">Корзина пуста</div>';
+          return;
+        }
+        cart.forEach((item) => {
+          const div = document.createElement("div");
+          div.className = "cart-item";
+          div.innerHTML = `
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-weight">${item.weight}</div>
+          </div>
+          <div class="cart-item-right">
+            <div class="quantity-controls">
+              <button class="qty-dec" data-id="${item.id}">−</button>
+              <span class="qty">${item.quantity}</span>
+              <button class="qty-inc" data-id="${item.id}">+</button>
+            </div>
+            <span class="cart-item-price">${item.price * item.quantity} ₽</span>
+            <button class="remove-btn" data-id="${item.id}">✕</button>
+          </div>
+        `;
+          cartItems.appendChild(div);
+          div
+            .querySelector(".qty-dec")
+            .addEventListener("click", () => updateQuantity(item.id, -1));
+          div
+            .querySelector(".qty-inc")
+            .addEventListener("click", () => updateQuantity(item.id, 1));
+          div
+            .querySelector(".remove-btn")
+            .addEventListener("click", () => removeFromCart(item.id));
+        });
+      }
+
+      function openCartModal() {
+        cart = loadCart();
+        updateCartUI();
+        cartModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+        formStatus.style.display = "none";
+        formStatus.textContent = "";
+      }
+
+      function closeCartModal() {
+        cartModal.classList.remove("open");
+        document.body.style.overflow = "";
+        formStatus.style.display = "none";
+        formStatus.textContent = "";
+      }
+
+      openCartBtn.addEventListener("click", openCartModal);
+      closeCartBtn.addEventListener("click", closeCartModal);
+      cartModal.addEventListener("click", (e) => {
+        if (e.target === cartModal) closeCartModal();
+      });
+
+      // ============================================
+      // ОТПРАВКА ЗАЯВКИ (EmailJS)
+      // ============================================
+      sendOrderBtn.addEventListener("click", function () {
+        cart = loadCart();
+
+        const name = document.getElementById("userName").value.trim();
+        const phone = document.getElementById("userPhone").value.trim();
+
+        if (!name || !phone) {
+          document.getElementById("formStatus").style.display = "block";
+          document.getElementById("formStatus").style.color = "#e74c3c";
+          document.getElementById("formStatus").textContent =
+            "⚠️ Заполните имя и телефон!";
+          return;
+        }
+
+        if (cart.length === 0) {
+          document.getElementById("formStatus").style.display = "block";
+          document.getElementById("formStatus").style.color = "#e74c3c";
+          document.getElementById("formStatus").textContent =
+            "⚠️ Корзина пуста!";
+          return;
+        }
+
+        let orderText = "";
+        let total = 0;
+        cart.forEach((item, index) => {
+          orderText += `${index + 1}. ${item.name} (${item.weight}) × ${item.quantity} = ${item.price * item.quantity} ₽\n`;
+          total += item.price * item.quantity;
+        });
+
+        const btn = this;
+        btn.textContent = "⏳ Отправка...";
+        btn.disabled = true;
+
+        const status = document.getElementById("formStatus");
+        status.style.display = "block";
+        status.style.color = "#666";
+        status.textContent = "Отправка...";
+
+        if (typeof emailjs === "undefined") {
+          const script = document.createElement("script");
+          script.src =
+            "https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js";
+          document.head.appendChild(script);
+
+          script.onload = function () {
+            sendEmail();
+          };
+        } else {
+          sendEmail();
+        }
+
+        function sendEmail() {
+          emailjs.init(EMAILJS_PUBLIC_KEY);
+
+          const templateParams = {
+            name: name,
+            phone: phone,
+            order: orderText,
+            total: total + " ₽",
+          };
+
+          emailjs
+            .send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+            .then(function (response) {
+              console.log("✅ EmailJS успешно:", response);
+              status.style.color = "#27ae60";
+              status.textContent = "✅ Заявка отправлена!";
+
+              cart = [];
+              saveCart(cart);
+              updateCartUI();
+              document.getElementById("userName").value = "";
+              document.getElementById("userPhone").value = "";
+
+              setTimeout(() => {
+                document.getElementById("cartModal").classList.remove("open");
+              }, 2500);
+            })
+            .catch(function (error) {
+              console.error("❌ EmailJS ошибка:", error);
+              status.style.color = "#e74c3c";
+              status.textContent =
+                "❌ Ошибка: " + (error.text || "попробуйте позже");
+            })
+            .finally(function () {
+              btn.textContent = "Отправить заявку";
+              btn.disabled = false;
+            });
+        }
+      });
+
+      // ============================================
+      // ДАННЫЕ ТОВАРОВ ПО КАТЕГОРИЯМ (С ФОТКАМИ)
+      // ============================================
+      const categories = [
+        { id: "fruits", name: "Замороженные фрукты и овощи" },
+        { id: "konserv", name: "Консервация" },
+        { id: "pasta", name: "Макаронные изделия" },
+        { id: "seafood", name: "Морепродукты" },
+        { id: "meat", name: "Мясные продукты" },
+        { id: "polufab", name: "Полуфабрикаты" },
+        { id: "syrups", name: "Сиропы и топпинги" },
+        { id: "sauces", name: "Соусы и специи" },
+        { id: "milk", name: "Молочная продукция" },
+        { id: "tea", name: "Чай и кофе" },
+        { id: "other", name: "Прочие товары" },
+      ];
+
+      const productsData = {
+        fruits: [
+          {
+            name: "Вишня замороженная без косточки",
+            weight: "1 кг",
+            price: 670,
+            img: "images/products/fruit1.jpg",
+          },
+          {
+            name: "Ежевика замороженная",
+            weight: "1 кг",
+            price: 420,
+            img: "images/products/fruit2.jpg",
+          },
+          {
+            name: "Клубника замороженная",
+            weight: "1 кг",
+            price: 265,
+            img: "images/products/fruit3.jpg",
+          },
+          {
+            name: "Клюква замороженная",
+            weight: "1 кг",
+            price: 468,
+            img: "images/products/fruit4.jpg",
+          },
+          {
+            name: "Малина крошка замороженная",
+            weight: "1 кг",
+            price: 567,
+            img: "images/products/fruit5.jpg",
+          },
+          {
+            name: "Малина целая замороженная",
+            weight: "1 кг",
+            price: 646,
+            img: "images/products/fruit6.jpg",
+          },
+          {
+            name: "Облепиха замороженная",
+            weight: "1 кг",
+            price: 366,
+            img: "images/products/fruit7.jpg",
+          },
+          {
+            name: "Черная смородина замороженная",
+            weight: "1 кг",
+            price: 640,
+            img: "images/products/fruit8.jpg",
+          },
+          {
+            name: "Грибы шампиньоны резаные замороженные",
+            weight: "1 кг",
+            price: 220,
+            img: "images/products/fruit9.jpg",
+          },
+          {
+            name: "Капуста брокколи замороженная",
+            weight: "1 кг",
+            price: 250,
+            img: "images/products/fruit10.jpg",
+          },
+          {
+            name: "Капуста брюссельская замороженная",
+            weight: "1 кг",
+            price: 270,
+            img: "images/products/fruit11.jpg",
+          },
+          {
+            name: "Капуста цветная замороженная",
+            weight: "1 кг",
+            price: 200,
+            img: "images/products/fruit12.jpg",
+          },
+        ],
+        konserv: [
+          {
+            name: 'Ананасы кольца "Прошу к столу"',
+            weight: "850 г",
+            price: 180,
+            img: "images/products/kons1.jpg",
+          },
+          {
+            name: "Горошек консервированный",
+            weight: "400 г",
+            price: 82,
+            img: "images/products/kons2.jpg",
+          },
+          {
+            name: "Грибы маринованные опята",
+            weight: "580 г",
+            price: 230,
+            img: "images/products/kons3.jpg",
+          },
+          {
+            name: "Имбирь маринованный белый",
+            weight: "1 кг",
+            price: 250,
+            img: "images/products/kons4.jpg",
+          },
+          {
+            name: "Имбирь маринованный розовый",
+            weight: "1 кг",
+            price: 220,
+            img: "images/products/kons5.jpg",
+          },
+          {
+            name: "Корнишоны консервированные",
+            weight: "720 г",
+            price: 160,
+            img: "images/products/kons6.jpg",
+          },
+          {
+            name: "Кукуруза консервированная",
+            weight: "340 г",
+            price: 88,
+            img: "images/products/kons7.jpg",
+          },
+          {
+            name: "Кукуруза початки",
+            weight: "",
+            price: 170,
+            img: "images/products/kons8.jpg",
+          },
+          {
+            name: "Оливки консервированные",
+            weight: "300 г",
+            price: 130,
+            img: "images/products/kons9.jpg",
+          },
+          {
+            name: "Фасоль консервированная",
+            weight: "400 г",
+            price: 78,
+            img: "images/products/kons10.jpg",
+          },
+          {
+            name: "Фасоль красная консервированная",
+            weight: "400 г",
+            price: 78,
+            img: "images/products/kons11.jpg",
+          },
+          {
+            name: "Тунец кусочки в с/с SUNFEEL",
+            weight: "170 г",
+            price: 165,
+            img: "images/products/kons12.jpg",
+          },
+        ],
+        pasta: [
+          {
+            name: "Лапша пшеничная Удон",
+            weight: "300 г",
+            price: 105,
+            img: "images/products/pasta1.jpg",
+          },
+          {
+            name: "Лапша рисовая",
+            weight: "500 г",
+            price: 230,
+            img: "images/products/pasta2.jpg",
+          },
+          {
+            name: "Лапша Соба",
+            weight: "300 г",
+            price: 95,
+            img: "images/products/pasta3.jpg",
+          },
+          {
+            name: "Лапша Харусаме",
+            weight: "500 г",
+            price: 380,
+            img: "images/products/pasta4.jpg",
+          },
+          {
+            name: "Макароны спагетти",
+            weight: "500 г",
+            price: 215,
+            img: "images/products/pasta5.jpg",
+          },
+          {
+            name: "Макароны Тальятелле гнезда",
+            weight: "500 г",
+            price: 225,
+            img: "images/products/pasta6.jpg",
+          },
+          {
+            name: "Макароны Фарфалле",
+            weight: "500 г",
+            price: 225,
+            img: "images/products/pasta7.jpg",
+          },
+        ],
+        seafood: [
+          {
+            name: "Форель слабосоленая",
+            weight: "300 г",
+            price: 610,
+            img: "images/products/seafood1.jpg",
+          },
+          {
+            name: "Крабовые палочки Снежный краб",
+            weight: "500 г",
+            price: 295,
+            img: "images/products/seafood2.jpg",
+          },
+          {
+            name: "Креветки тигровые очищенные",
+            weight: "1 кг",
+            price: 1380,
+            img: "images/products/seafood3.jpg",
+          },
+          {
+            name: "Креветки тигровые",
+            weight: "1800 г",
+            price: 1860,
+            img: "images/products/seafood4.jpg",
+          },
+          {
+            name: "Лангустины с головой",
+            weight: "2 кг",
+            price: 2250,
+            img: "images/products/seafood5.jpg",
+          },
+          {
+            name: "Лосось замороженный тушка",
+            weight: "1 кг",
+            price: 1665,
+            img: "images/products/seafood6.jpg",
+          },
+          {
+            name: "Мидии в голубых раковинах",
+            weight: "1 кг",
+            price: 720,
+            img: "images/products/seafood7.jpg",
+          },
+          {
+            name: "Осьминоги молодые свежемороженые",
+            weight: "1 кг",
+            price: 926,
+            img: "images/products/seafood8.jpg",
+          },
+          {
+            name: "Угорь копченый",
+            weight: "1 кг",
+            price: 2160,
+            img: "images/products/seafood9.jpg",
+          },
+          {
+            name: "Филе кальмара командорского",
+            weight: "1 кг",
+            price: 910,
+            img: "images/products/seafood10.jpg",
+          },
+          {
+            name: "Филе лосося замороженного",
+            weight: "1 кг",
+            price: 2320,
+            img: "images/products/seafood11.jpg",
+          },
+          {
+            name: "Филе тунца свежемороженого",
+            weight: "1 кг",
+            price: 1780,
+            img: "images/products/seafood12.jpg",
+          },
+        ],
+        meat: [
+          {
+            name: "Бекон сырокопченый замороженный",
+            weight: "500 г",
+            price: 344,
+            img: "images/products/meat1.jpg",
+          },
+          {
+            name: "Нарезка Колбаса Пепперони замороженная",
+            weight: "1 кг",
+            price: 810,
+            img: "images/products/meat2.jpg",
+          },
+          {
+            name: "Ребра свиные замороженные",
+            weight: "1 кг",
+            price: 580,
+            img: "images/products/meat3.jpg",
+          },
+          {
+            name: "Язык говяжий Аргентина замороженные",
+            weight: "1 кг",
+            price: 1050,
+            img: "images/products/meat4.jpg",
+          },
+        ],
+        polufab: [
+          {
+            name: "Картофель фри замороженный",
+            weight: "2,5 кг",
+            price: 556,
+            img: "images/products/polufab1.jpg",
+          },
+          {
+            name: "Кольца кальмара в кляре",
+            weight: "0,5 кг",
+            price: 360,
+            img: "images/products/polufab2.jpg",
+          },
+          {
+            name: "Сырные палочки замороженные",
+            weight: "1 кг",
+            price: 575,
+            img: "images/products/polufab3.jpg",
+          },
+        ],
+        syrups: [
+          {
+            name: "Сиропы в ассортименте",
+            weight: "1 л",
+            price: 360,
+            img: "images/products/syrups1.jpg",
+          },
+          {
+            name: "Топпинги в ассортименте",
+            weight: "1 л",
+            price: 360,
+            img: "images/products/syrups2.jpg",
+          },
+        ],
+        sauces: [
+          {
+            name: "Горчица Печагин Русская ведро",
+            weight: "1 кг",
+            price: 140,
+            img: "images/products/sauces1.jpg",
+          },
+          {
+            name: "Кетчуп томатный Печагин",
+            weight: "850 г",
+            price: 170,
+            img: "images/products/sauces2.jpg",
+          },
+          {
+            name: "Крем-соус бальзамический",
+            weight: "500 мл",
+            price: 595,
+            img: "images/products/sauces3.jpg",
+          },
+          {
+            name: "Майонез Печагин 67% ведро",
+            weight: "3 л",
+            price: 538,
+            img: "images/products/sauces4.jpg",
+          },
+          {
+            name: "Масло Оливк Los Done",
+            weight: "1 л",
+            price: 367,
+            img: "images/products/sauces5.jpg",
+          },
+          {
+            name: "Паста Том Ям",
+            weight: "1 кг",
+            price: 798,
+            img: "images/products/sauces6.jpg",
+          },
+          {
+            name: "Паста Том Ям",
+            weight: "400 г",
+            price: 370,
+            img: "images/products/sauces7.jpg",
+          },
+          {
+            name: "Соус Кимчи",
+            weight: "1,5 л",
+            price: 590,
+            img: "images/products/sauces8.jpg",
+          },
+          {
+            name: "Соус кунжутный",
+            weight: "1 л",
+            price: 545,
+            img: "images/products/sauces9.jpg",
+          },
+          {
+            name: "Соус Медово-горчичный",
+            weight: "470 г",
+            price: 230,
+            img: "images/products/sauces10.jpg",
+          },
+          {
+            name: "Соус Песто",
+            weight: "135 г",
+            price: 299,
+            img: "images/products/sauces11.jpg",
+          },
+          {
+            name: "Соус Сладкий чили для курицы",
+            weight: "1,8 л",
+            price: 598,
+            img: "images/products/sauces12.jpg",
+          },
+          {
+            name: "Соус соевый KOUMORI",
+            weight: "1 л",
+            price: 130,
+            img: "images/products/sauces13.jpg",
+          },
+          {
+            name: "Соус Сырный Печагин",
+            weight: "1 кг",
+            price: 298,
+            img: "images/products/sauces14.jpg",
+          },
+          {
+            name: "Соус Терияки",
+            weight: "1,8 л",
+            price: 580,
+            img: "images/products/sauces15.jpg",
+          },
+          {
+            name: "Соус томатный Барбекю Печагин",
+            weight: "1 кг",
+            price: 180,
+            img: "images/products/sauces16.jpg",
+          },
+          {
+            name: "Соус Устричный",
+            weight: "815 г",
+            price: 390,
+            img: "images/products/sauces17.jpg",
+          },
+          {
+            name: "Томатная паста Печагин",
+            weight: "1 кг",
+            price: 274,
+            img: "images/products/sauces18.jpg",
+          },
+          {
+            name: "Уксус винный красный 6%",
+            weight: "1 л",
+            price: 260,
+            img: "images/products/sauces19.jpg",
+          },
+          {
+            name: "Уксус винный натуральный белый 6%",
+            weight: "1 л",
+            price: 260,
+            img: "images/products/sauces20.jpg",
+          },
+        ],
+        milk: [
+          {
+            name: "Кокосовое молоко",
+            weight: "400 мл",
+            price: 313,
+            img: "images/products/milk1.jpg",
+          },
+          {
+            name: "Молоко БМК 3,2%",
+            weight: "1 л",
+            price: 110,
+            img: "images/products/milk2.jpg",
+          },
+          {
+            name: "Сливки БМК 10%",
+            weight: "1 л",
+            price: 192,
+            img: "images/products/milk3.jpg",
+          },
+          {
+            name: "Сливки БМК 20%",
+            weight: "1 л",
+            price: 320,
+            img: "images/products/milk4.jpg",
+          },
+          {
+            name: "Сливки БМК 33%",
+            weight: "1 л",
+            price: 460,
+            img: "images/products/milk5.jpg",
+          },
+          {
+            name: "Сливки ДЕКОР АП 26%",
+            weight: "1 л",
+            price: 365,
+            img: "images/products/milk6.jpg",
+          },
+          {
+            name: "Сливки Кремарт 20%",
+            weight: "1 л",
+            price: 270,
+            img: "images/products/milk7.jpg",
+          },
+          {
+            name: "Сливки Кремарт 26%",
+            weight: "1 л",
+            price: 270,
+            img: "images/products/milk8.jpg",
+          },
+          {
+            name: "Сыр Гауда",
+            weight: "",
+            price: 720,
+            img: "images/products/milk9.jpg",
+          },
+          {
+            name: "Сыр мягкий с белой плесенью Кубань Плезир",
+            weight: "1 кг",
+            price: 1635,
+            img: "images/products/milk10.jpg",
+          },
+          {
+            name: "Сыр мягкий с голубой плесенью Кубанский Блюз",
+            weight: "1 кг",
+            price: 1680,
+            img: "images/products/milk11.jpg",
+          },
+          {
+            name: "Сыр Пармезан Old ультра 45%",
+            weight: "1 кг",
+            price: 1150,
+            img: "images/products/milk12.jpg",
+          },
+          {
+            name: "Сыр Российский 50% Пестравка",
+            weight: "1 кг",
+            price: 860,
+            img: "images/products/milk13.jpg",
+          },
+          {
+            name: "Сыр пармезан Реджанито 45% molfino",
+            weight: "1 кг",
+            price: 1665,
+            img: "images/products/milk14.jpg",
+          },
+          {
+            name: "Сыр творожный сливочный Милетта 62%",
+            weight: "3,3 кг",
+            price: 1680,
+            img: "images/products/milk15.jpg",
+          },
+          {
+            name: "Сыр Чеддар",
+            weight: "1 кг",
+            price: 910,
+            img: "images/products/milk16.jpg",
+          },
+          {
+            name: "Сырный продукт Сиртаки Classic 35%",
+            weight: "330 г",
+            price: 220,
+            img: "images/products/milk17.jpg",
+          },
+          {
+            name: "Сырный продукт Сиртаки Original 55%",
+            weight: "330 г",
+            price: 198,
+            img: "images/products/milk18.jpg",
+          },
+        ],
+        tea: [
+          {
+            name: "Кофе в зернах Mikale red Espresso Blend",
+            weight: "1 кг",
+            price: 1650,
+            img: "images/products/tea1.jpg",
+          },
+          {
+            name: "Кофе в зернах Дель Моро Элит",
+            weight: "1 кг",
+            price: 2380,
+            img: "images/products/tea2.jpg",
+          },
+          {
+            name: "Кофе в зернах Крема Эспрессо Делайт",
+            weight: "1 кг",
+            price: 2370,
+            img: "images/products/tea3.jpg",
+          },
+          {
+            name: "Чай зеленый классический 25 пак.",
+            weight: "",
+            price: 130,
+            img: "images/products/tea4.jpg",
+          },
+          {
+            name: "Чай зеленый с жасмином 25 пак.",
+            weight: "",
+            price: 130,
+            img: "images/products/tea5.jpg",
+          },
+          {
+            name: "Чай зеленый Жасмин 250гр., Юлиус",
+            weight: "250 г",
+            price: 380,
+            img: "images/products/tea6.jpg",
+          },
+          {
+            name: "Чай зеленый Молочный улун",
+            weight: "250 г",
+            price: 740,
+            img: "images/products/tea7.jpg",
+          },
+          {
+            name: "Чай черный АССАМ Юлиус",
+            weight: "250 г",
+            price: 424,
+            img: "images/products/tea8.jpg",
+          },
+          {
+            name: "Чай черный байховый Цейлонский с чабрецом",
+            weight: "250 г",
+            price: 424,
+            img: "images/products/tea9.jpg",
+          },
+          {
+            name: "Чай черный классический 25 пак.",
+            weight: "",
+            price: 130,
+            img: "images/products/tea10.jpg",
+          },
+          {
+            name: "Чай черный с бергамотом 25 пак.",
+            weight: "",
+            price: 130,
+            img: "images/products/tea11.jpg",
+          },
+          {
+            name: "Чай черный с бергамотом Эрл Грей Юлиус",
+            weight: "250 г",
+            price: 424,
+            img: "images/products/tea12.jpg",
+          },
+        ],
+        other: [
+          {
+            name: "Водоросли Нори сушеные прессованные",
+            weight: "100 листов",
+            price: 1480,
+            img: "images/products/other1.jpg",
+          },
+          {
+            name: "Панировочные Сухари Панко Нихао",
+            weight: "1 кг",
+            price: 230,
+            img: "images/products/other2.jpg",
+          },
+          {
+            name: "Панировочные Сухари Панко Тамаки",
+            weight: "1 кг",
+            price: 230,
+            img: "images/products/other3.jpg",
+          },
+          {
+            name: "Циновка для роллов",
+            weight: "",
+            price: 120,
+            img: "images/products/other4.jpg",
+          },
+        ],
+      };
+
+      // ============================================
+      // ПОЛУЧЕНИЕ КАТЕГОРИИ ИЗ URL
+      // ============================================
+      function getCategoryFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        return params.get("category");
+      }
+
+      // ============================================
+      // ДЕТАЛЬНАЯ КАРТОЧКА ТОВАРА (МОДАЛКА)
+      // ============================================
+      const productModal = document.getElementById("productModal");
+      const closeProductModal = document.getElementById("closeProductModal");
+      const modalProductImg = document.getElementById("modalProductImg");
+      const modalProductName = document.getElementById("modalProductName");
+      const modalProductWeight = document.getElementById("modalProductWeight");
+      const modalProductPrice = document.getElementById("modalProductPrice");
+      const modalQty = document.getElementById("modalQty");
+      const modalQtyDec = document.getElementById("modalQtyDec");
+      const modalQtyInc = document.getElementById("modalQtyInc");
+      const modalAddToCart = document.getElementById("modalAddToCart");
+
+      let currentModalProduct = null;
+      let currentModalQuantity = 1;
+
+      function openProductModal(product) {
+        currentModalProduct = product;
+        currentModalQuantity = 1;
+        modalQty.textContent = "1";
+
+        modalProductImg.src = product.img || "images/placeholder.jpg";
+        modalProductImg.alt = product.name;
+        modalProductName.textContent = product.name;
+        modalProductWeight.textContent = product.weight || " ";
+        modalProductPrice.textContent = product.price + " ₽";
+
+        productModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeProductModalFn() {
+        productModal.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      closeProductModal.addEventListener("click", closeProductModalFn);
+      productModal.addEventListener("click", (e) => {
+        if (e.target === productModal) closeProductModalFn();
+      });
+
+      modalQtyDec.addEventListener("click", () => {
+        if (currentModalQuantity > 1) {
+          currentModalQuantity--;
+          modalQty.textContent = currentModalQuantity;
+        }
+      });
+
+      modalQtyInc.addEventListener("click", () => {
+        currentModalQuantity++;
+        modalQty.textContent = currentModalQuantity;
+      });
+
+      modalAddToCart.addEventListener("click", function () {
+        if (!currentModalProduct) return;
+
+        addToCart(
+          currentModalProduct.id,
+          currentModalProduct.name,
+          currentModalProduct.weight || " ",
+          currentModalProduct.price,
+          currentModalQuantity,
+        );
+
+        this.textContent = "✅ Добавлено!";
+        this.classList.add("added");
+
+        setTimeout(() => {
+          this.textContent = "В корзину";
+          this.classList.remove("added");
+          closeProductModalFn();
+        }, 1500);
+      });
+
+      // ============================================
+      // ОТРИСОВКА ТОВАРОВ
+      // ============================================
+      function renderCategoryProducts() {
+        const categoryId = getCategoryFromUrl();
+        const grid = document.getElementById("productsGrid");
+        const title = document.getElementById("categoryTitle");
+        const desc = document.getElementById("categoryDesc");
+
+        const category = categories.find((c) => c.id === categoryId);
+
+        if (!category || !productsData[categoryId]) {
+          title.textContent = "Категория не найдена";
+          desc.textContent = "Пожалуйста, вернитесь на главную страницу";
+          grid.innerHTML = '<div class="empty-message">Товары не найдены</div>';
+          return;
+        }
+
+        const products = productsData[categoryId];
+        title.textContent = category.name;
+        desc.textContent = `Товары категории «${category.name}»`;
+
+        grid.innerHTML = "";
+
+        if (products.length === 0) {
+          grid.innerHTML =
+            '<div class="empty-message">В этой категории пока нет товаров</div>';
+          return;
+        }
+
+        products.forEach((p, index) => {
+          const productId = `${categoryId}-${index}`;
+          const card = document.createElement("div");
+          card.className = "product-card";
+
+          const imgDiv = document.createElement("div");
+          imgDiv.className = "product-img";
+
+          const img = document.createElement("img");
+          img.src = p.img || "images/placeholder.jpg";
+          img.alt = p.name;
+          img.loading = "lazy";
+          img.onerror = function () {
+            this.style.display = "none";
+            const placeholder = document.createElement("span");
+            placeholder.className = "placeholder-text";
+            placeholder.textContent =
+              p.name.length > 20 ? p.name.substring(0, 18) + "…" : p.name;
+            imgDiv.appendChild(placeholder);
+          };
+          imgDiv.appendChild(img);
+          card.appendChild(imgDiv);
+
+          const info = document.createElement("div");
+          info.className = "product-info";
+
+          const name = document.createElement("div");
+          name.className = "product-name";
+          name.textContent = p.name;
+          info.appendChild(name);
+
+          const weight = document.createElement("div");
+          weight.className = "product-weight";
+          weight.textContent = p.weight || " ";
+          info.appendChild(weight);
+
+          const bottom = document.createElement("div");
+          bottom.className = "product-bottom";
+
+          const price = document.createElement("span");
+          price.className = "price";
+          price.textContent = p.price + " ₽";
+          bottom.appendChild(price);
+
+          const btn = document.createElement("button");
+          btn.className = "add-btn";
+          btn.textContent = "В корзину";
+          btn.dataset.id = productId;
+          btn.dataset.name = p.name;
+          btn.dataset.weight = p.weight || " ";
+          btn.dataset.price = p.price;
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            addToCart(productId, p.name, p.weight || " ", p.price);
+          });
+          bottom.appendChild(btn);
+
+          info.appendChild(bottom);
+          card.appendChild(info);
+          grid.appendChild(card);
+
+          // ===== КЛИК НА КАРТОЧКУ — ОТКРЫВАЕТ МОДАЛКУ =====
+          card.addEventListener("click", function (e) {
+            if (e.target.classList.contains("add-btn")) return;
+
+            const product = {
+              id: productId,
+              name: p.name,
+              weight: p.weight || " ",
+              price: p.price,
+              img: p.img || "images/placeholder.jpg",
+            };
+            openProductModal(product);
+          });
+        });
+      }
+
+      // ============================================
+      // ЗАПУСК
+      // ============================================
+      renderCategoryProducts();
+      updateCartUI();
+
+      window.addEventListener("storage", (e) => {
+        if (e.key === CART_STORAGE_KEY) {
+          cart = loadCart();
+          updateCartUI();
+        }
+      });
+
+      console.log("📦 Каталог загружен!");
+      console.log("🖱️ Кликни на товар для открытия детальной карточки");
+    </script>
+  </body>
+</html>
